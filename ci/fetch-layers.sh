@@ -5,10 +5,14 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd); top=${1:?directory}; BEFORE=2026-12-02T00:00:00Z
 mkdir -p "$top"; cd "$top"
 get() { # directory, url, branch or commit
-    local c
-    [ -d "$1/.git" ] || for i in 1 2 3; do git clone -q --filter=blob:none --no-checkout "$2" "$1" && break; rm -rf "$1"; sleep 10; done
+    local c part=(--filter=blob:none)
+    # recipes clone these again from here, which needs all their files
+    [[ $2 != */NoszonyLab/* ]] || part=()
+    [ -d "$1/.git" ] || for i in 1 2 3; do git clone -q "${part[@]}" --no-checkout "$2" "$1" && break; rm -rf "$1"; sleep 10; done
     if [[ $3 =~ ^[0-9a-f]{40}$ ]]; then c=$3; else c=$(git -C "$1" rev-list -1 --before="$BEFORE" "origin/$3"); fi
     git -C "$1" checkout -q --detach "$c"
+    # and build what their main is at
+    [[ $2 != */NoszonyLab/* ]] || git -C "$1" branch -q -f main "$c"
     echo "$1 $c"
 }
 get asteroid https://github.com/AsteroidOS/asteroid master
