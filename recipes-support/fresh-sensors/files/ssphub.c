@@ -381,10 +381,15 @@ int ssp_cleanup(void)
     uint8_t libs[64];
     int l = lock(), ret = 0, r;
     ssize_t n = l < 0 ? 0 : pread(l, libs, sizeof libs, 0);
-    uint64_t mask;
+    uint64_t mask, keep;
+    char s[32];
 
-    if (!(ret = ssp_enabled(&mask)) && mask)
-        ret = write_str(SYS_SSP "/enable", "0");
+    /* The kernel turns the bezel of the Watch4 Classic on itself, once, and
+     * reports it as an input device: it is nobody's to stop. */
+    if (!(ret = ssp_enabled(&mask)) && (keep = mask & 1ULL << SSP_HALL_EVENT) != mask) {
+        snprintf(s, sizeof s, "%llu", (unsigned long long)keep);
+        ret = write_str(SYS_SSP "/enable", s);
+    }
     for (ssize_t i = 0; i < n; i++)
         if ((r = remove_msg(libs[i])))
             ret = r;

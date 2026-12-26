@@ -25,6 +25,7 @@ extern "C" {
 enum {
     SSP_ACCEL = 0,
     SSP_GYRO = 1,
+    SSP_HALL_EVENT = 4, /* the rotating bezel of the Watch4 Classic */
     SSP_PRESSURE = 5,
     SSP_LIGHT = 9,
     SSP_HRM_RAW = 18,
