@@ -62,3 +62,10 @@ BB_HASHSERVE_UPSTREAM = "wss://hashserv.yoctoproject.org/ws"
 BB_SIGNATURE_HANDLER = "OEEquivHash"
 SSTATE_MIRRORS = "file://.* http://sstate.yoctoproject.org/all/PATH;downloadfilename=PATH"
 C
+# without the pairs of words of the keyboard's dictionaries if their server is down
+for f in eng pol; do
+    curl -sfIL --retry 2 --max-time 30 -o /dev/null "https://downloads.wortschatz-leipzig.de/corpora/${f}_news_2024_300K.tar.gz" && continue
+    echo "the server of the word pairs is down: dictionaries without them"
+    echo 'GLIDE_PAIRS = "0"' >> build/conf/local.conf
+    break
+done
