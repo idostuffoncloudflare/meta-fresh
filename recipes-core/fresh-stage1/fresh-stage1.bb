@@ -11,7 +11,8 @@ do_compile() {
 }
 
 # The directories are the ones first-stage init moves its mounts to; init.rc
-# is there because magiskinit patches one.
+# is there because magiskinit patches one. magiskinit also needs two links that every
+# Android has: it takes the place of init through /sdcard, and starts the real one as /init.
 do_install() {
     install -D -m 0755 init ${D}/system/bin/init
     install -d ${D}/system/etc/init/hw
@@ -19,8 +20,10 @@ do_install() {
     for d in metadata vendor product odm prism optics cache data system_ext debug_ramdisk second_stage_resources apex config; do
         install -d ${D}/$d
     done
+    ln -s /system/bin/init ${D}/init
+    ln -s /storage/self/primary ${D}/sdcard
 }
 
 FILES:${PN} = "/system /metadata /vendor /product /odm /prism /optics /cache /data /system_ext \
-               /debug_ramdisk /second_stage_resources /apex /config"
+               /debug_ramdisk /second_stage_resources /apex /config /init /sdcard"
 INSANE_SKIP:${PN} = "installed-vs-shipped"

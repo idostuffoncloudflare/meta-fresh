@@ -1,7 +1,7 @@
 # meta-fresh
 
-[AsteroidOS](https://asteroidos.org) for the Samsung Galaxy Watch 4 44 mm (SM-R870), as a Yocto layer. The same image is
-meant for the Watch 4 Classic 46 mm (SM-R890), which is **not tested on a watch yet**. It runs
+[AsteroidOS](https://asteroidos.org) for the Samsung Galaxy Watch 4 44 mm (SM-R870), as a Yocto layer. The same image
+runs on the Watch 4 Classic 46 mm (SM-R890): display, touch, bezel, both buttons, Wi-Fi and SSH are tested there. It runs
 next to One UI 6: the system starts from a DSU slot and a restart goes back to One UI.
 
 - display, touch, buttons, touch bezel, vibration, speaker
@@ -18,7 +18,8 @@ next to One UI 6: the system starts from a DSU slot and a restart goes back to O
   [gw4-oneui6-downgrade](https://github.com/NoszonyLab/gw4-oneui6-downgrade) and the kernel from
   [gw4-kernel-4.19](https://github.com/NoszonyLab/gw4-kernel-4.19), branch `r870-asteroid-bl2`.
   For the SM-R890: One UI 6 and the kernel from
-  [its port](https://github.com/idostuffoncloudflare/gw4-kernel-4.19), branch `r890-asteroid-bl2`.
+  [its port](https://github.com/idostuffoncloudflare/gw4-kernel-4.19), branch `r890-asteroid-bl2`, and a boot image with
+  `dsu-fix` of [gw4-boot-menu](https://github.com/idostuffoncloudflare/gw4-boot-menu).
 - Root, to put the image into a DSU slot.
 - A way back: [galaxy-watch-wifi-recovery](https://github.com/NoszonyLab/galaxy-watch-wifi-recovery) on the
   recovery partition.
