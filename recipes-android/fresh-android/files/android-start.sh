@@ -23,7 +23,12 @@ log() { echo "android-start: $*"; }
 mkdir -p $RUN $ROOT $STATE/data
 rm -f $RUN/ready
 
-# system is mapped by first-stage init, as the device mapper name "system"
+# One UI's system: the part of it in an image of the owner's, for a watch without
+# One UI; else the partition, mapped by first-stage init as the device mapper name "system"
+if ! mountpoint -q $ROOT && [ -e $SHARE/system.img ]; then
+    mount -t ext4 -o loop,ro,noload $SHARE/system.img $ROOT
+    log "system from $SHARE/system.img"
+fi
 if ! mountpoint -q $ROOT; then
     for d in /sys/block/dm-*; do
         [ "$(cat $d/dm/name)" = system ] && mount -t ext4 -o ro,noload /dev/${d##*/} $ROOT
