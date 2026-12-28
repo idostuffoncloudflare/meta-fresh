@@ -1,3 +1,7 @@
+like you know as the og guy used llm's i decided that it would be fitting to let claude code do all the job so yea its vibecoded but it works
+
+
+
 # meta-fresh
 
 [AsteroidOS](https://asteroidos.org) for the Samsung Galaxy Watch 4 44 mm (SM-R870), as a Yocto layer. The same image
